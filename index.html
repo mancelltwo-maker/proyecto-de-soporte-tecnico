@@ -44,7 +44,7 @@ nav button{flex:none;background:transparent;border:1px solid var(--line);color:v
 .grid{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border:1px solid var(--line);background:var(--line)}
 .card{background:var(--bg);border:0;padding:clamp(22px,3vw,34px);min-height:190px;transition:background .2s,transform .2s}
 .card:hover{background:var(--card);transform:translateY(-3px)}
-.card .ic{font-size:1.75rem;display:block;margin-bottom:18px;filter:grayscale(1)}
+.card .ic{font-size:1.75rem;display:block;margin-bottom:18px;color:var(--brand)}
 .card h3{margin-bottom:.55em}
 .card p,.cmp li{color:var(--mut);font-size:.94rem}
 .btn{display:inline-block;background:var(--brand);color:#111;border:1px solid var(--brand);border-radius:0;padding:12px 22px;font:700 .76rem "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
@@ -73,7 +73,8 @@ details[open] summary::after{content:"−"}
 details p{margin:12px 0 0;color:var(--mut)}
 .cmp{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));background:var(--line);border:1px solid var(--line)}
 .cmp .card h3{margin-bottom:.6em}
-.topic-icon{display:inline-block;margin-right:.3em;filter:grayscale(1)}
+.topic-icon{display:inline-flex;vertical-align:-.14em;margin-right:.32em;color:var(--brand)}
+.ic svg,.topic-icon svg{display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cmp ul{margin:0;padding-left:20px}
 .cmp li{padding:3px 0}
 #hace .wrap>h2,#tipos .wrap>h2{margin-bottom:.2em}
@@ -89,6 +90,16 @@ footer p{margin:14px auto;color:var(--mut)}
 </style>
 </head>
 <body>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="icon-repair" viewBox="0 0 48 48"><path d="M14.7 6.3a8 8 0 0 0 10.9 10.9L41 32.6a4 4 0 0 1-5.7 5.7L19.9 22.9A8 8 0 0 1 9 12l5 5 5-5z"/></symbol>
+<symbol id="icon-shield" viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 10-6 17-16 22C14 39 8 32 8 22V10z"/><path d="m16 24 5 5 11-12"/></symbol>
+<symbol id="icon-settings" viewBox="0 0 48 48"><path d="m20 5-1.4 4.6a16 16 0 0 0-3.2 1.3l-4.3-1.8-4 6.9 3.5 3.1a16 16 0 0 0 0 3.7l-3.5 3.1 4 6.9 4.3-1.8a16 16 0 0 0 3.2 1.3L20 37h8l1.4-4.7a16 16 0 0 0 3.2-1.3l4.3 1.8 4-6.9-3.5-3.1a16 16 0 0 0 0-3.7l3.5-3.1-4-6.9-4.3 1.8a16 16 0 0 0-3.2-1.3L28 5z"/><circle cx="24" cy="21" r="6"/></symbol>
+<symbol id="icon-guide" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-5-19-3v29c7-2 14-1 19 3 5-4 12-5 19-3V9c-7-2-14-1-19 3zM24 12v29"/><path d="M11 16c4-.7 8-.2 11 1.5M37 16c-4-.7-8-.2-11 1.5"/></symbol>
+<symbol id="icon-chat" viewBox="0 0 48 48"><path d="M7 9h25a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H18l-9 7v-7a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/><path d="M15 18h13M15 24h9"/><path d="M36 19h5a3 3 0 0 1 3 3v12h-5l-5 4v-6"/></symbol>
+<symbol id="icon-phone" viewBox="0 0 48 48"><path d="m15 6 8 8-5 6a27 27 0 0 0 10 10l6-5 8 8-4 8C22 40 8 26 7 10z"/></symbol>
+<symbol id="icon-remote" viewBox="0 0 48 48"><rect x="5" y="7" width="30" height="24" rx="3"/><path d="M15 40h10m-5-9v9"/><path d="m28 19 14 14-6 1-3 6-5-21z"/></symbol>
+<symbol id="icon-toolbox" viewBox="0 0 48 48"><path d="M7 17h34a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3z"/><path d="M16 17v-6h16v6M4 28h40M20 28v5h8v-5"/></symbol>
+</svg>
 <nav aria-label="Principal"><div class="wrap"><b>CLÍNICA / DIGITAL</b><a href="#que-es">Qué es</a><a href="#hace">Qué hace</a><a href="#niveles">Niveles</a><a href="#caso">Un caso real</a><a href="#tipos">Tipos</a><a href="#quiz">Quiz</a><a href="#glosario">Glosario</a><button id="tema" aria-label="Cambiar entre modo claro y oscuro">◐</button></div></nav>
 
 <header class="hero" id="que-es"><div class="wrap">
@@ -104,10 +115,10 @@ footer p{margin:14px auto;color:var(--mut)}
 <h2>¿Qué hace el soporte técnico?</h2>
 <p class="lead">Va mucho más allá de “reiniciar el equipo”. Estas son sus cuatro funciones.</p>
 <div class="grid">
-<div class="card"><span class="ic">🛠️</span><h3>Resuelve problemas</h3><p>Arregla fallas: un programa que no abre, un Wi-Fi que se cae, una impresora que no responde.</p></div>
-<div class="card"><span class="ic">🔐</span><h3>Previene</h3><p>Actualiza, hace respaldos y protege contra virus para que el problema no llegue.</p></div>
-<div class="card"><span class="ic">⚙️</span><h3>Instala y configura</h3><p>Deja listo un equipo nuevo, una red de oficina o el correo de una empresa.</p></div>
-<div class="card"><span class="ic">📘</span><h3>Enseña</h3><p>Explica cómo usar las herramientas para que cada persona sea más autónoma.</p></div>
+<div class="card"><span class="ic"><svg aria-hidden="true" focusable="false"><use href="#icon-repair"/></svg></span><h3>Resuelve problemas</h3><p>Arregla fallas: un programa que no abre, un Wi-Fi que se cae, una impresora que no responde.</p></div>
+<div class="card"><span class="ic"><svg aria-hidden="true" focusable="false"><use href="#icon-shield"/></svg></span><h3>Previene</h3><p>Actualiza, hace respaldos y protege contra virus para que el problema no llegue.</p></div>
+<div class="card"><span class="ic"><svg aria-hidden="true" focusable="false"><use href="#icon-settings"/></svg></span><h3>Instala y configura</h3><p>Deja listo un equipo nuevo, una red de oficina o el correo de una empresa.</p></div>
+<div class="card"><span class="ic"><svg aria-hidden="true" focusable="false"><use href="#icon-guide"/></svg></span><h3>Enseña</h3><p>Explica cómo usar las herramientas para que cada persona sea más autónoma.</p></div>
 </div></div></section>
 
 <section id="niveles"><div class="wrap">
@@ -126,10 +137,10 @@ footer p{margin:14px auto;color:var(--mut)}
 <section id="tipos"><div class="wrap">
 <h2>Tipos de soporte</h2>
 <div class="cmp">
-<div class="card"><h3><span class="topic-icon" aria-hidden="true">🗨️</span>Por chat o WhatsApp</h3><ul><li>Rápido y queda por escrito</li><li>Ideal para dudas simples</li><li>Puedes enviar capturas de pantalla</li></ul></div>
-<div class="card"><h3><span class="topic-icon" aria-hidden="true">☎️</span>Por teléfono</h3><ul><li>Te guían en tiempo real</li><li>Útil si no puedes usar el equipo</li><li>Mejor para personas que prefieren hablar</li></ul></div>
-<div class="card"><h3><span class="topic-icon" aria-hidden="true">💻</span>Remoto</h3><ul><li>El técnico ve tu pantalla con tu permiso</li><li>Resuelve sin que te muevas de casa</li><li>No sirve si el equipo no enciende</li></ul></div>
-<div class="card"><h3><span class="topic-icon" aria-hidden="true">🧰</span>Presencial</h3><ul><li>El técnico va al lugar</li><li>Necesario para fallas físicas o cableado</li><li>Más lento y costoso</li></ul></div>
+<div class="card"><h3><span class="topic-icon" aria-hidden="true"><svg focusable="false"><use href="#icon-chat"/></svg></span>Por chat o WhatsApp</h3><ul><li>Rápido y queda por escrito</li><li>Ideal para dudas simples</li><li>Puedes enviar capturas de pantalla</li></ul></div>
+<div class="card"><h3><span class="topic-icon" aria-hidden="true"><svg focusable="false"><use href="#icon-phone"/></svg></span>Por teléfono</h3><ul><li>Te guían en tiempo real</li><li>Útil si no puedes usar el equipo</li><li>Mejor para personas que prefieren hablar</li></ul></div>
+<div class="card"><h3><span class="topic-icon" aria-hidden="true"><svg focusable="false"><use href="#icon-remote"/></svg></span>Remoto</h3><ul><li>El técnico ve tu pantalla con tu permiso</li><li>Resuelve sin que te muevas de casa</li><li>No sirve si el equipo no enciende</li></ul></div>
+<div class="card"><h3><span class="topic-icon" aria-hidden="true"><svg focusable="false"><use href="#icon-toolbox"/></svg></span>Presencial</h3><ul><li>El técnico va al lugar</li><li>Necesario para fallas físicas o cableado</li><li>Más lento y costoso</li></ul></div>
 </div></div></section>
 
 <section class="band"><div class="wrap">
