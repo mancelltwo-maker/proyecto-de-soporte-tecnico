@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Más información práctica sobre soporte técnico.">
+<title>Más información | Clínica Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101010;--card:#171717;--ink:#f4f1ed;--mut:#aaa6a0;--brand:#f27918;--brand2:#21170f;--sun:#ff9a32;--line:#34312e;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f4f1ed;--card:#fff;--ink:#171513;--mut:#625d57;--brand:#c9570a;--brand2:#f8e7d8;--sun:#f4b942;--line:#d9d2ca;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{min-height:100%;scroll-behavior:smooth}
+body{min-height:100vh;margin:0;background-color:var(--bg);background-image:linear-gradient(90deg,transparent calc(50% - 1px),color-mix(in srgb,var(--line) 28%,transparent) 50%,transparent calc(50% + 1px));color:var(--ink);font:16px/1.7 "DM Sans",system-ui,sans-serif}
+.wrap{width:min(100% - 48px,920px);margin:0 auto}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.back{color:var(--ink);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-decoration:none;text-transform:uppercase}
+.back:hover{color:var(--brand)}
+button{background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 12px;font:700 .8rem "DM Sans",sans-serif;cursor:pointer}
+main{padding-top:clamp(64px,10vw,112px);padding-bottom:80px}
+.eyebrow{margin:0 0 16px;color:var(--brand);font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;line-height:.98;margin:0 0 .5em;text-transform:uppercase}
+h1{max-width:14ch;font-size:clamp(3rem,8vw,6rem);letter-spacing:-.03em}
+h2{font-size:2rem}
+.lead{max-width:64ch;margin:0 0 44px;color:var(--mut);font-size:clamp(1rem,2vw,1.2rem)}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.detail-card{min-height:210px;padding:clamp(22px,4vw,36px);background:var(--card)}
+.detail-card:last-child:nth-child(odd){grid-column:1/-1}
+.detail-card p,.detail-card li{color:var(--mut)}
+.detail-card ul{margin:0;padding-left:22px}
+.detail-card li{padding:4px 0}
+.return{display:inline-block;margin-top:36px;border:1px solid var(--brand);padding:12px 18px;color:var(--brand);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-decoration:none;text-transform:uppercase}
+.return:hover{background:var(--brand);color:#17120e}
+footer{border-top:2px solid var(--brand);padding:28px 0;color:var(--mut);font-size:.82rem}
+@media(max-width:600px){.wrap{width:min(100% - 36px,920px)}.top .wrap{min-height:62px}main{padding-top:64px}.details{grid-template-columns:1fr}.detail-card:last-child:nth-child(odd){grid-column:auto}.detail-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="back" id="back-link" href="index.html">← Volver a la guía</a><button id="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">◐</button></div></header>
+<main class="wrap">
+<p class="eyebrow" id="detail-category"></p>
+<h1 id="detail-title"></h1>
+<p class="lead" id="detail-intro"></p>
+<div class="details" id="detail-sections"></div>
+<a class="return" id="return-link" href="index.html">← Volver a las tarjetas</a>
+</main>
+<footer><div class="wrap">CLÍNICA DIGITAL · Guía de soporte técnico</div></footer>
+<script>
+const topics={
+ "resuelve-problemas":{category:"Funciones del soporte",title:"Resuelve problemas",intro:"Cuando algo falla, el soporte técnico investiga qué está pasando y busca una solución, en lugar de limitarse a adivinar o reiniciar el equipo.",points:["Escucha qué intentabas hacer y cuándo empezó la falla.","Comprueba posibles causas, como la conexión, la configuración o una actualización reciente.","Prueba la solución y confirma contigo que todo vuelva a funcionar."],example:"Una impresora aparece como desconectada. El técnico revisa la conexión a la red, corrige el estado de la impresora y hace una prueba de impresión.",tip:"Explica qué esperabas que ocurriera y qué ocurrió realmente. Esa comparación ayuda a encontrar la causa.",back:"index.html#hace"},
+ "previene":{category:"Funciones del soporte",title:"Previene fallas",intro:"El soporte también cuida los equipos antes de que aparezca un problema. El mantenimiento reduce riesgos y ayuda a mantener la información protegida.",points:["Mantiene el sistema y los programas actualizados.","Comprueba que existan copias de seguridad de los archivos importantes.","Revisa medidas básicas de seguridad y el estado de los dispositivos."],example:"Antes de una actualización importante, se comprueba que los archivos estén respaldados y que el equipo tenga espacio suficiente.",tip:"Haz copias de seguridad periódicas y no ignores los avisos de actualización de fuentes confiables.",back:"index.html#hace"},
+ "instala-configura":{category:"Funciones del soporte",title:"Instala y configura",intro:"Un dispositivo o programa necesita quedar preparado para las tareas de quien lo usa. Configurar también significa comprobar que funcione correctamente y con los permisos adecuados.",points:["Instala programas necesarios desde fuentes oficiales.","Configura cuentas, correo, impresoras o conexiones de red.","Verifica que los ajustes sean adecuados para el uso y la seguridad."],example:"Al preparar una computadora nueva, el técnico instala las aplicaciones aprobadas, configura el correo y comprueba que pueda conectarse a la impresora.",tip:"Indica para qué usarás el equipo y qué aplicaciones necesitas; no compartas tus contraseñas para que alguien las escriba por ti.",back:"index.html#hace"},
+ "ensena":{category:"Funciones del soporte",title:"Enseña a usar la tecnología",intro:"Un buen soporte no solo resuelve el problema: también explica la solución con claridad para que puedas realizar tareas similares con más autonomía.",points:["Adapta la explicación a tu experiencia y a lo que necesitas hacer.","Muestra los pasos y deja que practiques cuando sea posible.","Comprueba que sepas cómo pedir ayuda si el problema vuelve."],example:"Después de configurar una videollamada, el técnico te muestra cómo elegir el micrófono y comprobar el sonido antes de entrar.",tip:"Pide instrucciones paso a paso o anota los pasos importantes. No tienes que saber términos técnicos para recibir ayuda.",back:"index.html#hace"},
+ "soporte-chat":{category:"Canales de soporte",title:"Soporte por chat o WhatsApp",intro:"La atención por mensajes es útil para consultas que puedes explicar por escrito. Permite conservar las indicaciones y compartir capturas del problema.",points:["Describe el equipo, la aplicación y el momento en que ocurrió.","Copia el texto exacto del error o adjunta una captura legible.","Revisa las respuestas y pregunta si una indicación no queda clara."],example:"Puedes escribir: “En mi computadora, el programa de videollamadas se cierra al abrirlo desde esta mañana” y adjuntar una captura del aviso.",tip:"Nunca envíes contraseñas, códigos de verificación ni datos bancarios por chat. Usa los canales oficiales de tu organización.",back:"index.html#tipos"},
+ "soporte-telefono":{category:"Canales de soporte",title:"Soporte por teléfono",intro:"Hablar con una persona permite explicar el problema y recibir orientación inmediata. Es especialmente útil cuando necesitas que te guíen mientras haces una prueba.",points:["Ten cerca el equipo y anota cualquier mensaje de error.","Sigue una indicación a la vez e informa qué resultado obtuviste.","Pide que repitan o expliquen cualquier paso que no entiendas."],example:"El técnico puede guiarte para revisar si el Wi-Fi está activado y preguntarte si otros dispositivos logran conectarse.",tip:"Un técnico legítimo no debe pedirte tu contraseña ni códigos personales. Si la llamada te parece sospechosa, cuelga y contacta a la organización por un número oficial.",back:"index.html#tipos"},
+ "soporte-remoto":{category:"Canales de soporte",title:"Soporte remoto",intro:"Con tu autorización, el técnico se conecta a tu equipo por internet para observar la pantalla o ayudarte a cambiar una configuración.",points:["La conexión debe iniciarla o aprobarla una persona de confianza.","Mira lo que hace el técnico y pregunta antes de acciones que no comprendas.","Al terminar, cierra la sesión remota y desconecta el acceso."],example:"Para corregir una configuración de sonido, el técnico comparte la pantalla contigo y te muestra los ajustes que está revisando.",tip:"No aceptes solicitudes de acceso remoto inesperadas. Nunca compartas el código de conexión con desconocidos.",back:"index.html#tipos"},
+ "soporte-presencial":{category:"Canales de soporte",title:"Soporte presencial",intro:"La atención en persona permite revisar físicamente el equipo, sus cables y sus componentes. Se usa cuando una falla no puede resolverse a distancia.",points:["Describe los síntomas y cuándo comenzaron.","Pregunta qué revisará el técnico y solicita que explique los cambios realizados.","Antes de entregar un dispositivo, respalda tus archivos y sigue las reglas de tu organización."],example:"Si un monitor no enciende, el técnico puede comprobar el cable de corriente, la conexión y el estado del equipo en el lugar.",tip:"Solicita identificación si no conoces al técnico y no dejes el equipo con una persona que no puedas verificar.",back:"index.html#tipos"},
+ "describe-problema":{category:"Cómo pedir soporte",title:"Describe qué pasa",intro:"Una descripción concreta ayuda a distinguir una falla de otra. Cuenta qué estabas haciendo, qué esperabas y qué ocurrió en realidad.",points:["Di qué dispositivo y aplicación estás usando.","Explica el resultado esperado y el resultado que obtuviste.","Menciona cuándo empezó y si ocurre siempre o solo algunas veces."],example:"En lugar de “no funciona”, di: “La computadora enciende, pero la aplicación de correo queda en blanco desde esta mañana”.",tip:"No necesitas saber la causa; describe los síntomas con tus propias palabras.",back:"index.html#como-pedir"},
+ "que-cambio":{category:"Cómo pedir soporte",title:"Cuenta qué cambió",intro:"Los cambios recientes pueden dar pistas para encontrar el origen del problema. Incluso un cambio que parezca pequeño puede ser relevante.",points:["Menciona actualizaciones o programas instalados recientemente.","Di si cambiaste de red, dispositivo, cable o configuración.","Aclara si hubo un corte de energía o si el equipo se cayó o se mojó."],example:"“El Wi-Fi dejó de funcionar justo después de que cambiaron el módem” aporta una pista que el técnico puede comprobar.",tip:"Si no recuerdas la fecha exacta, una aproximación también ayuda.",back:"index.html#como-pedir"},
+ "mensaje-error":{category:"Cómo pedir soporte",title:"Comparte el mensaje de error",intro:"El texto de un error puede indicar qué parte del sistema necesita atención. Una imagen también puede mostrar dónde aparece.",points:["Copia el mensaje completo tal como aparece, respetando los números o códigos.","Indica qué estabas haciendo cuando apareció.","Si envías una captura, revisa que no muestre información privada."],example:"Puedes informar: “Al guardar el documento aparece el código 0x…”. Si el mensaje es largo, una captura puede evitar errores al copiarlo.",tip:"Oculta nombres, correos, datos personales o documentos confidenciales antes de compartir una imagen.",back:"index.html#como-pedir"},
+ "pruebas-realizadas":{category:"Cómo pedir soporte",title:"Cuenta qué ya probaste",intro:"Saber qué pasos ya intentaste evita repetirlos y permite elegir la siguiente prueba con más cuidado.",points:["Nombra cada paso que realizaste, aunque no haya funcionado.","Explica qué cambió después de cada intento.","No hagas varias pruebas a la vez si no sabes qué efecto pueden tener."],example:"“Reinicié el router; el teléfono recuperó internet, pero la computadora sigue sin conectarse” ayuda a acotar el problema.",tip:"Si una instrucción puede borrar archivos o cambiar una configuración importante, confirma primero con soporte.",back:"index.html#como-pedir"}
+};
+const topic=topics[new URLSearchParams(location.search).get("tema")];
+const title=document.getElementById("detail-title");
+const category=document.getElementById("detail-category");
+const intro=document.getElementById("detail-intro");
+const sections=document.getElementById("detail-sections");
+const backLink=document.getElementById("back-link");
+const returnLink=document.getElementById("return-link");
+function addSection(heading,text){const article=document.createElement("article");article.className="detail-card";const h=document.createElement("h2");h.textContent=heading;const p=document.createElement("p");p.textContent=text;article.append(h,p);sections.append(article)}
+if(topic){
+ category.textContent=topic.category;
+ title.textContent=topic.title;
+ intro.textContent=topic.intro;
+ const article=document.createElement("article");article.className="detail-card";const heading=document.createElement("h2");heading.textContent="Qué incluye";const list=document.createElement("ul");topic.points.forEach(point=>{const item=document.createElement("li");item.textContent=point;list.append(item)});article.append(heading,list);sections.append(article);
+ addSection("Ejemplo práctico",topic.example);
+ addSection("Consejo útil",topic.tip);
+ backLink.href=topic.back;
+ returnLink.href=topic.back;
+ document.title=topic.title+" | Clínica Digital";
+}else{
+ category.textContent="GUÍA DE SOPORTE TÉCNICO";
+ title.textContent="No encontramos ese tema";
+ intro.textContent="Vuelve a las tarjetas de la guía y elige el tema que quieres consultar.";
+ addSection("Explora la guía","Cada tarjeta abre una página con información relacionada y consejos prácticos.");
+ backLink.href="index.html";
+ returnLink.href="index.html";
+}
+document.getElementById("theme-toggle").addEventListener("click",()=>{const root=document.documentElement;root.dataset.theme=getComputedStyle(root).colorScheme==="dark"?"light":"dark"});
+</script>
+</body>
+</html>
